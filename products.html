@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | Kraf Tangan Kita</title>
+  <link rel="stylesheet" href="styles.css"> <!-- make sure file name matches exactly -->
+  <script src="js/jquery-3.7.1.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Kraf Tangan Kita</div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html" class="active">Our Products</a></li>
+        <li><a href="contact.php">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div id="hamburger">☰</div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- Banner Section -->
+    <section class="banner">
+      <img src="asset/banner.jpg" alt="Products Banner">
+      <h1>Our Products</h1>
+    </section>
+
+    <!-- Product Gallery -->
+    <section class="gallery">
+      <div class="product" id="batik">
+        <img src="asset/anyam.jpeg" alt="Batik Shawl">
+        <h3>Batik Shawl</h3>
+        <p>RM 120</p>
+        <button class="view-details" 
+          data-product='{"id":1,"title":"Batik Shawl","price":"RM 120","desc":"Beautiful hand-painted batik shawl.","images":["asset/anyam.jpeg","asset/batik.jpg","asset/wau.png"]}'>
+          View Details
+        </button>
+      </div>
+
+      <div class="product" id="wood">
+        <img src="asset/batik.jpg" alt="Wood Carved Box">
+        <h3>Wood Carved Box</h3>
+        <p>RM 150</p>
+        <button class="view-details" 
+          data-product='{"id":2,"title":"Wood Carved Box","price":"RM 150","desc":"Elegant wood box carved by hand.","images":["asset/batik.jpg","asset/anyam.jpeg","asset/wau.png"]}'>
+          View Details
+        </button>
+      </div>
+
+      <div class="product" id="pottery">
+        <img src="asset/wau.png" alt="Clay Vase">
+        <h3>Clay Vase</h3>
+        <p>RM 90</p>
+        <button class="view-details" 
+          data-product='{"id":3,"title":"Clay Vase","price":"RM 90","desc":"Traditional Malay clay vase design.","images":["asset/wau.png","asset/batik.jpg","asset/anyam.jpeg"]}'>
+          View Details
+        </button>
+      </div>
+    </section>
+
+    <!-- PRODUCT MODAL -->
+    <div id="productModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalGallery"></div>
+        <p id="modalDesc"></p>
+        <p><strong id="modalPrice"></strong></p>
+        <button id="addToCart">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="contact.php">Contact</a> |
+      <a href="policy.html">Privacy Policy</a>
+    </div>
+    <p>© 2025 Kraf Tangan Kita</p>
+  </footer>
+
+  <!-- PRODUCT MODAL SCRIPT -->
+  <script>
+    $(function(){
+
+      // === Open product details ===
+      $(".view-details").on("click", function(){
+        const data = $(this).data("product");
+        const product = (typeof data === "string") ? JSON.parse(data) : data;
+
+        $("#modalTitle").text(product.title);
+        $("#modalDesc").text(product.desc);
+        $("#modalPrice").text(product.price);
+
+        $("#modalGallery").empty();
+        (product.images || []).forEach(src => {
+          $("#modalGallery").append(`<img src="${src}" alt="${product.title}">`);
+        });
+
+        $("#addToCart").data("product", product);
+        $("#productModal").addClass("open").attr("aria-hidden", "false");
+      });
+
+      // === Close modal ===
+      $(".modal-close, #productModal").on("click", function(e){
+        if(e.target === this) {
+          $("#productModal").removeClass("open").attr("aria-hidden","true");
+        }
+      });
+
+      // === Add to cart ===
+      $("#addToCart").on("click", function(){
+        const product = $(this).data("product");
+        if(!product) return;
+
+        let cart = JSON.parse(sessionStorage.getItem("ktk_cart") || "[]");
+        cart.push({ id: product.id, title: product.title, price: product.price });
+        sessionStorage.setItem("ktk_cart", JSON.stringify(cart));
+
+        alert(`${product.title} added to cart (simulation). Total items: ${cart.length}`);
+        $("#productModal").removeClass("open").attr("aria-hidden","true");
+      });
+
+    });
+  </script>
+</body>
+</html>

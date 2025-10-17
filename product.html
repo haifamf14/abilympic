@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Our Products — Kraf Tangan Kita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <img src="assets/logo.png" alt="Kraf Tangan Kita" class="logo">
+      <nav class="main-nav" id="mainNav2">...</nav>
+      <button id="hamburger3" class="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner" style="background-image:url('assets/products-banner.jpg')">
+      <div class="container"><h1>Our Products</h1></div>
+    </section>
+
+    <section class="container products-grid" id="catalog">
+      <!-- Sample product cards -->
+      <article class="product-card" data-id="p1">
+        <img src="assets/product-batik1.jpg" alt="Batik Scarf">
+        <h4>Batik Scarf</h4>
+        <p class="price">RM 120</p>
+        <button class="view-details" data-product='{"id":"p1","title":"Batik Scarf","price":"RM 120","images":["assets/product-batik1.jpg","assets/product-batik1-2.jpg","assets/product-batik1-3.jpg"],"desc":"Hand-dyed batik scarf."}'>View Details</button>
+      </article>
+
+      <article class="product-card" data-id="p2">
+        <img src="assets/product-wood1.jpg" alt="Wooden Bowl">
+        <h4>Wooden Bowl</h4>
+        <p class="price">RM 85</p>
+        <button class="view-details" data-product='{"id":"p2","title":"Wooden Bowl","price":"RM 85","images":["assets/product-wood1.jpg","assets/product-wood1-2.jpg"],"desc":"Hand carved wooden bowl."}'>View Details</button>
+      </article>
+
+      <!-- add more cards as needed -->
+    </section>
+
+    <!-- Modal -->
+    <div id="productModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Close">✖</button>
+        <div class="modal-gallery" id="modalGallery"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p class="price" id="modalPrice"></p>
+        <button id="addToCart" class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">...</footer>
+
+  <script src="js/jquery-3.7.1.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
